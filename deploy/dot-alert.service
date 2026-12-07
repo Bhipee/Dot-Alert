@@ -1,0 +1,15 @@
+[Unit]
+Description=Dot Alert notification relay
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/Dot-Alert
+ExecStart=/usr/bin/env node --env-file=.env src/main.js
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=default.target
